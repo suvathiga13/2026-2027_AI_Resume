@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suvathiga Ravichandiran AI Portfolio</title>
+<meta name="claude:search" content="Portfolio website of Suvathiga Ravichandiran, a budding AI, ML, Deep Learning, LLM and Gen-AI engineer and data scientist. Visitors can filter projects, switch between work roles and train a tiny regression model. Clean single-page resume site with light and dark themes.">
+<style>
+:root{--bg:#fafaf9;--card:#fff;--ink:#1c1b22;--mute:#5d5b68;--line:#e4e2ea;--acc:#5b3fd1;--on:#fff}
+:root.dark{--bg:#121118;--card:#1b1a23;--ink:#eeecf5;--mute:#a8a5b8;--line:#2e2c3a;--acc:#a48fff;--on:#17112e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--acc)}h1,h2,h3{line-height:1.2}h2{margin:0 0 20px}
+section{max-width:960px;margin:auto;padding:56px 20px}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],.primary{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 20px}
+nav .row{gap:14px;align-items:center}nav a{text-decoration:none;color:var(--mute)}
+@media (max-width:700px){nav{gap:6px}nav .row{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap}html{scroll-padding-top:110px}}
+</style>
+<nav>
+<b>Suvathiga R.</b>
+<div class="row"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certs">Certifications &amp; education</a><a href="#lab">Live demo</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="theme">Theme</button></div>
+</nav>
+
+<style>
+header{max-width:960px;margin:auto;padding:80px 20px 40px}
+header h1{font-size:clamp(32px,6vw,56px);margin:0 0 8px}
+#typed{color:var(--acc);font-size:clamp(20px,3vw,28px);font-weight:600;min-height:1.6em}
+header p{max-width:620px;color:var(--mute)}
+</style>
+<header>
+<h1>Suvathiga Ravichandiran</h1>
+<div id="typed">Budding AI Engineer</div>
+<p>Budding AI / ML / Deep Learning / LLM &amp; Generative AI Engineer and Data Scientist, with a software engineering background at Accenture and Virtusa. Based in Puducherry, India.</p>
+<div class="row"><a class="btn primary" href="#projects">See my projects</a><a class="btn" href="https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI" target="_blank" rel="noopener">GitHub portfolio</a></div>
+</header>
+
+<style>
+.stat b{display:block;font-size:30px;color:var(--acc)}
+</style>
+<section id="about">
+<h2>About</h2>
+<p>I build LLM, RAG, Agentic AI, MCP, deep learning and classical ML systems with Python, PyTorch, scikit-learn, LangGraph, LangChain and ChromaDB. My enterprise work includes production microservices, ETL job optimisation and resilient backend APIs.</p>
+<div class="grid">
+<div class="card stat"><b>36h → 8h</b>Batch job runtime cut at Accenture</div>
+<div class="card stat"><b>50–60</b>Synchronization vulnerabilities resolved</div>
+<div class="card stat"><b>Since 2021</b>Building production software</div>
+</div>
+</section>
+
+<style>
+#skills .tag{transition:.2s}#skills .tag.hit{background:var(--acc);color:var(--on)}
+</style>
+<section id="skills">
+<h2>Skills</h2>
+<p><label>Search a skill: <input id="q" placeholder="e.g. PyTorch" style="font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></label></p>
+<div class="grid" id="skillGrid"></div>
+</section>
+
+<style>
+.card h3{margin:0 0 8px}
+</style>
+<section id="projects">
+<h2>Projects</h2>
+<p>Selected notebooks from my <a href="https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI" target="_blank" rel="noopener">GitHub repository</a>, plus other projects.</p>
+<div class="row" id="filters" style="margin-bottom:16px"></div>
+<div class="grid" id="projectGrid"></div>
+</section>
+
+<style>
+canvas{width:100%;height:300px;border:1px solid var(--line);border-radius:10px;touch-action:manipulation;cursor:crosshair}
+</style>
+<section id="lab">
+<h2>Live demo: train a model</h2>
+<div class="card">
+<p>Tap the chart to add data points, then train. A straight line is fitted by gradient descent, running in your browser.</p>
+<canvas id="c" aria-label="Scatter plot with fitted regression line"></canvas>
+<p id="stats" aria-live="polite"></p>
+<div class="row"><button class="primary" id="train">Train</button><button id="reset">Reset data</button></div>
+</div>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<div class="row" id="tabs" style="margin-bottom:16px"></div>
+<div class="card" id="job"></div>
+</section>
+
+<section id="certs">
+<h2>Certifications &amp; education</h2>
+<div class="grid">
+<div class="card"><h3>AI and data</h3><ul><li><a href="https://courses.emeritus.skillsnetwork.site/certificates/6e973430065b4ca4959a86909e50e61a" target="_blank" rel="noopener">IBM Certification for PyTorch</a></li><li>IIT Madras AI, ML, DL Course (pursuing)</li><li><a href="https://www.udacity.com/certificate/e/d98fcb60-0801-11f1-8c9f-af2fd39360a4" target="_blank" rel="noopener">Udacity Deep Learning Nanodegree Programme</a></li><li><a href="https://coursera.org/share/b12a8f1be64f93f01b9be54b5af00b59" target="_blank" rel="noopener">SQL for Data Science, UC Davis</a></li><li><a href="https://coursera.org/share/65426db9b2a025c91f6052bd0d258bb2" target="_blank" rel="noopener">Crash Course on Python, Google</a></li></ul></div>
+<div class="card"><h3>Programming</h3><ul><li><a href="https://www.udemy.com/certificate/UC-e5d88dbf-3c15-47c7-b952-0b3d0d59013f/" target="_blank" rel="noopener">Data Structures and Algorithms</a></li><li><a href="https://www.credly.com/badges/37f7e7f6-7791-4002-bb91-bd9a1cf3ebb4" target="_blank" rel="noopener">Oracle Certified Associate, Java SE 8</a></li><li><a href="https://coursera.org/share/16b75b4caadd6e2efa6856549a799595" target="_blank" rel="noopener">HTML, CSS, JavaScript for Web Developers, Johns Hopkins</a></li></ul></div>
+<div class="card"><h3>Education and awards</h3><p>B.Tech in Electronics and Communication Engineering, SMVEC Puducherry</p><p><a href="https://github.com/suvathiga13/Awards-Certificates/blob/main/Trailblazer_Award.PNG" target="_blank" rel="noopener">Trailblazer Award</a>, <a href="https://github.com/suvathiga13/Awards-Certificates/blob/main/Top_Talent.jpeg" target="_blank" rel="noopener">Top Talent</a>, <a href="https://github.com/suvathiga13/Awards-Certificates/blob/main/BestStudentAward.jpeg" target="_blank" rel="noopener">Best Student Award</a>, <a href="https://github.com/suvathiga13/Awards-Certificates/blob/main/Appreciation.jpg" target="_blank" rel="noopener">Appreciation Award</a></p><p>Interests: AI and ML, 3D game development, virtual reality</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Open to conversations about AI, ML and data science roles.</p>
+<div class="row"><a class="btn primary" href="mailto:suvathigaravichandiran@gmail.com">Email me</a><button id="copy">Copy email</button></div>
+<p>suvathigaravichandiran@gmail.com</p>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,html,cls)=>{const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;return e};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const skills={
+"AI, ML and Gen-AI":["Python","PyTorch","scikit-learn","Deep Learning","LangGraph","LangChain","RAG","ChromaDB","MCP (FastMCP)","Agentic AI"],
+"Data and databases":["Data Structures & Algorithms","MySQL","Selenium scraping"],
+"Backend":["Java","Spring Boot","Spring Microservices","Spring MVC","Hibernate","Django","Servlet","JSP","Thymeleaf","JFrame"],
+"Frontend, DevOps and testing":["HTML","CSS","JavaScript","AngularJS","jQuery","Git","Maven","Jenkins","PM2","Tomcat","JUnit","Mockito","Playwright"]};
+for(const [name,list] of Object.entries(skills))
+  $('skillGrid').append(el('div',`<h3>${name}</h3><div class="row">${list.map(s=>`<span class="tag">${s}</span>`).join('')}</div>`,'card'));
+$('q').oninput=e=>{const v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#skills .tag').forEach(t=>t.classList.toggle('hit',!!v&&t.textContent.toLowerCase().includes(v)))};
+
+const projects=[["Gen-AI","RAG system","Retrieval-Augmented Generation built using ChromaDB.","",0],
+["Gen-AI","RTKS MCP Server","A Model Context Protocol server.","",0],
+["Gen-AI","Blood Report Workflow","An automated workflow for blood reports.","",0],
+["Gen-AI","E-commerce Chatbot","A chatbot for an e-commerce use case.","",0],
+["NLP","Sentiment with DistilBERT","DistilBERT sentence embeddings classified with Logistic Regression and an LSTM.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/Logistic_reg_sentiment_classification_on_finetuned_BERT.ipynb",0],
+["NLP","Sentiment with LSTM","Vocabulary, padding and an LSTM classifier in PyTorch.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/sentiment_analysis_using_LSTM.ipynb",0],
+["Deep Learning","Homer vs Bart classifier","CNN image classifier. Test accuracy 87.0%.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/CNN_HOMER_BART.ipynb",0],
+["Deep Learning","Object detection","Pretrained RetinaNet (ResNet-50 FPN) applied to a webcam stream.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/retinaNet_Object_Detection.ipynb",0],
+["Deep Learning","Anomaly detection","Dense autoencoder trained on MNIST to find outliers.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/dense_autoencoder-Anomaly_Detection.ipynb",1],
+["Deep Learning","Power consumption forecasting","RNN on the UCI household power dataset. Test MSE 0.093.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/RNN.ipynb",0],
+["Deep Learning","CNN on CIFAR-10","Convolutional network for CIFAR-10 images in PyTorch.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/CNN_on_CIFAR10.ipynb",0],
+["Deep Learning","DNN on Fashion-MNIST","Deep neural network. Test accuracy 89.9%.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/DNN_on_Fashion_MNIST.ipynb",0],
+["Deep Learning","DNN on MNIST","Feed-forward digit classifier. Test accuracy 97.9%.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Deep_Neural_Network_on_MNIST.ipynb",0],
+["Deep Learning","Regression and classification in PyTorch","Neural models for housing prices and breast cancer data.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Linear_Regression_and_Logistic_Regression_using_Pytorch.ipynb",0],
+["GANs","DC-GAN building blocks","Discriminator and generator modules for a DC-GAN.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/DCGAN-Generator-Discriminator-Starter.ipynb",1],
+["GANs","DC-GAN on CIFAR-10","Training a Deep Convolutional GAN.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/DCGAN-Training.ipynb",1],
+["GANs","Face generation","GAN with gradient penalty on CelebA faces.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/face_generation_DCGAN.ipynb",1],
+["GANs","CycleGAN","Summer to winter image translation on Yosemite photos.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/CycleGAN_pytorch.ipynb",1],
+["GANs","ProGAN generator","Generator for progressive growing of GANs.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/ProGAN_generator.ipynb",1],
+["GANs","StyleGAN components","Noise injection and adaptive instance normalization (AdaIN).","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/StyleGan_AdaIn_Noise.ipynb",1],
+["Classical ML","Customer satisfaction prediction","Decision Tree, KNN and Random Forest. Best F1 0.86 with Random Forest.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/DecisionTree%20%2C%20KNN%20%2C%20RandomForest%20on%20Customer%20Satisfaction%20csv.ipynb",0],
+["Classical ML","Gaussian Mixture Model","GMM with NumPy and scikit-learn.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/GMM%20using%20numpy%20and%20sklearn.ipynb",0],
+["Classical ML","Support Vector Machines from scratch","Hard and soft margin and kernel SVMs, with NumPy and scikit-learn.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/SVM%20by%20numpy%20and%20sklearn.ipynb",0],
+["Classical ML","Logistic regression from scratch","Sigmoid and BCE loss with cross-validation, NumPy only.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/LogisticReg_Sigmoid_BCE_Numpy_only_CrossValidation.ipynb",0],
+["Classical ML","Simple linear regression","Gradient descent with NumPy only.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/Simple_Linear_Regression_numpy_only.ipynb",0],
+["Classical ML","Multiple linear regression","Simple and multiple regression in NumPy.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/regression%20by%20numpy.ipynb",0],
+["Classical ML","Linear regression","California housing data. R² 0.58.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Linear_Regression.ipynb",0],
+["Classical ML","Polynomial regression","Polynomial features on a housing dataset.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Polynomial_Regression.ipynb",0],
+["Classical ML","Ridge, Lasso and ElasticNet","Regularised regression compared on California housing.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Ridge_Lasso_ElasticNet.ipynb",0],
+["Classical ML","Logistic regression","Breast cancer classification. Accuracy 98%.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Logistic_Regression.ipynb",0],
+["Classical ML","Logistic regression study","Further logistic regression experiments in scikit-learn.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/SV_Logistic_Regression.ipynb",0],
+["Classical ML","SVM classification","Linear and RBF kernels compared. RBF accuracy 98%.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Support_Vector_Machines.ipynb",0],
+["Classical ML","K-Means clustering","Iris clustering with the elbow method.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/K_Means_Clustering.ipynb",0],
+["Classical ML","Dimensionality reduction","Scaling, PCA and related projection methods.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Dimensionality_Reduction.ipynb",0],
+["Python & Data","Titanic data analysis","Pandas, Matplotlib and Seaborn: cleaning, feature engineering and plots.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Pandas_Matplotlib_Seaborn.ipynb",0],
+["Python & Data","Python programming","Core Python practice notebook.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Python_Programming.ipynb",0],
+["Python & Data","NumPy essentials","Arrays, indexing, reshaping and arithmetic.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Python_packages_Numpy.ipynb",0]];
+function showProjects(cat){
+  $('projectGrid').replaceChildren(...projects.filter(p=>cat==='All'||p[0]===cat).map(p=>
+    el('div',`<h3>${p[1]}</h3><span class="tag">${p[0]}</span>${p[4]?' <span class="tag">Guided coursework</span>':''}<p>${p[2]}</p>${p[3]?`<a href="${p[3]}" target="_blank" rel="noopener">View notebook</a>`:''}`,'card')));
+}
+function buttons(box,names,pick){
+  names.forEach((n,i)=>{const b=el('button',n);b.setAttribute('aria-pressed',i===0);
+    b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute('aria-pressed',c===b));pick(n,i)};box.append(b)});
+}
+buttons($('filters'),['All','Gen-AI','NLP','Deep Learning','GANs','Classical ML','Python & Data'],showProjects);showProjects('All');
+
+const jobs=[
+["Accenture","Packaged App Development Analyst","Mar 2024 – Present · Client: Comcast",[
+"Cut a scheduled batch job's runtime from 36 hours to 8 hours.",
+"Automated data cleanup and Excel aging reports; added ETL retry logic.",
+"Built microservices and APIs, and resolved latency issues.",
+"Delivered a revived Payment Arrangement job to production with zero defects.",
+"Resolved 50–60 synchronization vulnerabilities and upgraded legacy Spring Boot services.",
+"Decoupled a frontend UI from a shared Angular shell and supported a new team."]],
+["Virtusa","Engineer","Sep 2021 – Feb 2024 · Aurora Portal, BIS Automation, SLA Reporting, VICI One",[
+"Built a Python Selenium scraper with Microsoft Teams notifications.",
+"Designed architecture and foundational code for VICI One, BIS Automation and SLA Reporting.",
+"Integrated Microsoft SSO and Teams meeting scheduling.",
+"Managed Dev, SIT and Prod environments with Jenkins, PM2 and Tomcat.",
+"Optimised performance, wrote tests and took part in code reviews."]]];
+function showJob(_,i){const j=jobs[i];$('job').innerHTML=`<h3>${j[1]} · ${j[0]}</h3><p>${j[2]}</p><ul>${j[3].map(x=>`<li>${x}</li>`).join('')}</ul>`}
+buttons($('tabs'),jobs.map(j=>j[0]),showJob);showJob(null,0);
+
+const roles=["AI Engineer","ML Engineer","Deep Learning Engineer","LLM & Gen-AI Engineer","Data Scientist"];
+if(!still){let r=0,n=0,dir=1;(function type(){
+  const full='Budding '+roles[r];n+=dir;$('typed').textContent=full.slice(0,n);let wait=dir>0?70:30;
+  if(n>=full.length){dir=-1;wait=1600}else if(n<=8&&dir<0){dir=1;r=(r+1)%roles.length}
+  setTimeout(type,wait)})();}
+
+const root=document.documentElement;
+let dark=matchMedia('(prefers-color-scheme:dark)').matches;
+try{const s=localStorage.getItem('theme');if(s)dark=s==='dark'}catch(e){}
+root.classList.toggle('dark',dark);
+
+/* gradient descent demo: x and y are in 0..1 */
+const c=$('c'),g=c.getContext('2d');
+const seed=()=>[[.1,.2],[.2,.28],[.35,.33],[.45,.52],[.6,.55],[.72,.74],[.88,.8]];
+let pts=seed(),w=0,b=.5,epoch=0,run=0;
+function draw(){
+  const W=c.width=c.clientWidth,H=c.height=c.clientHeight;
+  g.fillStyle=getComputedStyle(root).getPropertyValue('--acc');g.strokeStyle=g.fillStyle;g.lineWidth=2;
+  pts.forEach(([x,y])=>{g.beginPath();g.arc(x*W,(1-y)*H,5,0,7);g.fill()});
+  g.beginPath();g.moveTo(0,(1-b)*H);g.lineTo(W,(1-w-b)*H);g.stroke();
+  const mse=pts.reduce((s,[x,y])=>s+(w*x+b-y)**2,0)/pts.length;
+  $('stats').textContent=`Epoch ${epoch} · y = ${w.toFixed(2)}x + ${b.toFixed(2)} · MSE ${mse.toFixed(4)}`;
+}
+function step(){let dw=0,db=0;pts.forEach(([x,y])=>{const d=w*x+b-y;dw+=2*d*x/pts.length;db+=2*d/pts.length});w-=.3*dw;b-=.3*db;epoch++}
+function train(){cancelAnimationFrame(run);let left=300;(function loop(){
+  for(let i=0;i<(still?300:4)&&left>0;i++,left--)step();draw();if(left>0)run=requestAnimationFrame(loop)})()}
+c.onpointerup=e=>{const r=c.getBoundingClientRect();pts.push([(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height]);draw()};
+$('train').onclick=train;
+$('reset').onclick=()=>{cancelAnimationFrame(run);pts=seed();w=0;b=.5;epoch=0;draw()};
+addEventListener('resize',draw);draw();
+
+$('theme').onclick=()=>{dark=root.classList.toggle('dark');try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}draw()};
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('suvathigaravichandiran@gmail.com');b.textContent='Copied'}catch(x){b.textContent='Select the address below'}};
+</script>
+</body>
+</html>
