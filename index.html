@@ -128,10 +128,10 @@ for(const [name,list] of Object.entries(skills))
 $('q').oninput=e=>{const v=e.target.value.trim().toLowerCase();
   document.querySelectorAll('#skills .tag').forEach(t=>t.classList.toggle('hit',!!v&&t.textContent.toLowerCase().includes(v)))};
 
-const projects=[["Gen-AI","RAG system","Retrieval-Augmented Generation built using ChromaDB.","",0],
-["Gen-AI","RTKS MCP Server","A Model Context Protocol server.","",0],
-["Gen-AI","Blood Report Workflow","An automated workflow for blood reports.","",0],
-["Gen-AI","E-commerce Chatbot","A chatbot for an e-commerce use case.","",0],
+const projects=[["Gen-AI","RAG system","Step-by-step RAG over a telecom guide PDF with ChromaDB and Qwen3 on Groq.","https://github.com/suvathiga13/Agentic-AI/blob/main/agentic-ai-crashcourse-code/4_rag_basics/rag_demo.ipynb",0],
+["Gen-AI","RTKS MCP Server","FastMCP server for flight search and booking, using mock data.","https://github.com/suvathiga13/Agentic-AI/tree/main/agentic-ai-crashcourse-code/RTKS_MCP_Server",0],
+["Gen-AI","Blood Report Workflow","Two-stage Gemini pipeline that flags abnormal values, then writes a health summary and Indian diet plan.","https://github.com/suvathiga13/Agentic-AI/tree/main/agentic-ai-crashcourse-code/2_health_analysis",0],
+["Gen-AI","Telecom Support Chatbot","RAG customer care bot over FAQs, support tickets and PDF guides, with a Streamlit interface.","https://github.com/suvathiga13/Agentic-AI/tree/main/agentic-ai-crashcourse-code/11_project_telecom_chatbot",0],
 ["NLP","Sentiment with DistilBERT","DistilBERT sentence embeddings classified with Logistic Regression and an LSTM.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/Logistic_reg_sentiment_classification_on_finetuned_BERT.ipynb",0],
 ["NLP","Sentiment with LSTM","Vocabulary, padding and an LSTM classifier in PyTorch.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/sentiment_analysis_using_LSTM.ipynb",0],
 ["Deep Learning","Homer vs Bart classifier","CNN image classifier. Test accuracy 87.0%.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/CNN_HOMER_BART.ipynb",0],
@@ -167,7 +167,7 @@ const projects=[["Gen-AI","RAG system","Retrieval-Augmented Generation built usi
 ["Python & Data","NumPy essentials","Arrays, indexing, reshaping and arithmetic.","https://github.com/suvathiga13/AI_ML_DL_LLM_GEN-AI/blob/main/IITM%20Project%20notebooks/Python_packages_Numpy.ipynb",0]];
 function showProjects(cat){
   $('projectGrid').replaceChildren(...projects.filter(p=>cat==='All'||p[0]===cat).map(p=>
-    el('div',`<h3>${p[1]}</h3><span class="tag">${p[0]}</span>${p[4]?' <span class="tag">Guided coursework</span>':''}<p>${p[2]}</p>${p[3]?`<a href="${p[3]}" target="_blank" rel="noopener">View notebook</a>`:''}`,'card')));
+    el('div',`<h3>${p[1]}</h3><span class="tag">${p[0]}</span>${p[4]?' <span class="tag">Guided coursework</span>':''}<p>${p[2]}</p>${p[3]?`<a href="${p[3]}" target="_blank" rel="noopener">${p[3].endsWith('.ipynb')?'View notebook':'View code'}</a>`:''}`,'card')));
 }
 function buttons(box,names,pick){
   names.forEach((n,i)=>{const b=el('button',n);b.setAttribute('aria-pressed',i===0);
